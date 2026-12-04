@@ -1234,8 +1234,10 @@ offs vtline(WINDP *wp, offs tp_offs)
 
 	wp->vtcol=0;
 
-	i0=draw_info_mask(wp,ptr1,info_mask);
-
+	if(llen>=0 && wp->w_infocol) 
+	{
+		i0=draw_info_mask(wp,ptr1,info_mask);
+	}
 	if(leave_space==1) {
 		memset(uc.uval,0,8);
 		uc.uval[0]='~';

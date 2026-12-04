@@ -535,7 +535,7 @@ int comment_md(int comment_type)
  offs pos;
  offs s0;
  offs start=FOffset(fp);
- offs end;
+ offs end=0;
  // if(n==3) return 0;
  	MESG("comment_md: comment_type=%d",comment_type);
 	if(cwp->selection) {
