@@ -1947,7 +1947,7 @@ int file_type(char *name, int *compression_type,char *oext)
 {
  int i,e1_type,e2_type;
  int ext_len;
- char ext1[250],ext2[250],bname[MAXFLEN];
+ char ext1[MAXFLEN],ext2[MAXFLEN],bname[MAXFLEN];
  int e; /* number of extensions */
  int ind;
  int ind2;

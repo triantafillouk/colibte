@@ -2736,15 +2736,6 @@ void   PreModify(FILEBUF *fp)
 }
 
 #if	NUSE
-// return line len of a textpoint
-int tp_llength(TextPoint *tp)
-{
- offs o=tp_offset(tp);
- return LineEnd(o)-LineBegin(o);
-}
-#endif
-
-#if	NUSE
 // independent
 // return line len at an offset
 int offs_llength(offs o)

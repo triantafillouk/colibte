@@ -2257,13 +2257,6 @@ static void bnf_dir_lcurl()
 	// MESG("end block! [%s]>>>",tok_info(tok));
 }
 
-#if	NUSE
-static void bnf_dir_lcurl_break()
-{
-	NTOKEN2;
-	bnf_block1_break();
-}
-#endif
 static void bnf_dir_break()
 {
 	// MESG("bnf_dir_break:!!!!!!!!!!!!!!!!!!!!!!!!!");
@@ -2604,13 +2597,7 @@ static void bnf_dir_return_value()
 	// MESG("	bnf_dir_return_value:1 @v=%d type=%d",VARIND,bnf_var->var_type);
 	current_active_flag=0;	/* skip rest of function  */
 }
-#if	NUSE
-static void bnf_dir_return_novalue()
-{
-	// MESG("	bnf_dir_return_novalue:");
-	current_active_flag=0;	/* skip rest of function  */
-}
-#endif
+
 static void bnf_dir_return()
 {
 	// MESG("bnf_dir_return: var@=%d type=%d [%s]",VARIND,bnf_var->var_type,tok_info(tok));
@@ -4075,51 +4062,6 @@ static void bnf_increaseby_element0()
 	bnf_var->dval=vara->dval;
 	bnf_var->var_type=VTYPE_NUM;
 }
-#if	NUSE
-static void bnf_deccreaseby_element0()
-{
-	// MESG("bnf_decreaseby_element0: var@=%d t=%d [%s]",VARIND,bnf_var->var_type,tok_info(tok));
-	MVAR *varb=(bnf_var->var_type==VTYPE_POINTER) ? bnf_var->var_pointer: bnf_var;
-	// MESG("	varb dval=%f",varb->dval);
-	prev_var("increasby_element");
-	// MESG("	avar type=%d",bnf_var->var_type);
-	MVAR *vara=bnf_var->var_pointer;
-
-	vara->dval -= varb->dval;
-	bnf_var->dval=vara->dval;
-	bnf_var->var_type=VTYPE_NUM;
-}
-#endif
-#if	NUSE
-static void bnf_mulby_element0()
-{
-	// MESG("bnf_mulby_element0: var@=%d t=%d [%s]",VARIND,bnf_var->var_type,tok_info(tok));
-	MVAR *varb=(bnf_var->var_type==VTYPE_POINTER) ? bnf_var->var_pointer: bnf_var;
-	// MESG("	varb dval=%f",varb->dval);
-	prev_var("mulby_element");
-	// MESG("	avar type=%d",bnf_var->var_type);
-	MVAR *vara=bnf_var->var_pointer;
-
-	vara->dval *= varb->dval;
-	bnf_var->dval=vara->dval;
-	bnf_var->var_type=VTYPE_NUM;
-}
-#endif
-#if	NUSE
-static void bnf_divby_element0()
-{
-	// MESG("bnf_mulby_element0: var@=%d t=%d [%s]",VARIND,bnf_var->var_type,tok_info(tok));
-	MVAR *varb=(bnf_var->var_type==VTYPE_POINTER) ? bnf_var->var_pointer: bnf_var;
-	// MESG("	varb dval=%f",varb->dval);
-	prev_var("divby_element");
-	// MESG("	avar type=%d",bnf_var->var_type);
-	MVAR *vara=bnf_var->var_pointer;
-
-	vara->dval /= varb->dval;
-	bnf_var->dval=vara->dval;
-	bnf_var->var_type=VTYPE_NUM;
-}
-#endif
 
 static void bnf_decreaseby_element()
 {
