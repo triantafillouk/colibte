@@ -6,9 +6,9 @@ function s1()
 
 
 k = s1()
-k:   "test out"
+k: 
 
-_time:   "Sun Dec 17 14:55:48 2023"
+_time: 
 
-prev_line()
+prev_line(1)
 #goto_line(5)

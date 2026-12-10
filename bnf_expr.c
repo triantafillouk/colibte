@@ -2001,9 +2001,10 @@ static void bnf_factor_assign_var_nump()
 
 static void bnf_factor_assign_var()
 {
-	// MESG("bnf_factor_assign_var:@%d %s ind=%d",VARIND,tok->tname,tok->tind);
+	MESG("bnf_factor_assign_var:@%d type=%d %s ind=%d",VARIND,bnf_var->var_type,tok->tname,tok->tind);
 	MVAR *bvar=bnf_var;
 	int btype=bvar->var_type;
+	if(btype==VTYPE_STRING) MESG("	string val=[%s]",bnf_var->sval);
 	// MESG("	bnf_var @ %d type %d",VARIND,btype);
 	char *var_name = tok->tname;
 	// MESG("	bvar value=%f",bvar->dval);
@@ -2041,7 +2042,7 @@ static void bnf_factor_assign_var()
 		return;
 	};
 	if(bvar->var_type==VTYPE_STRING) {
-		// MESG("	bvar=\"%s\"",bvar->sval);
+		MESG("	bvar=\"%s\"",bvar->sval);
 		if(avar->var_type==VTYPE_STRING) {
 			// MESG("	old value @%d avar=\"%s\"",avar->sval);
 			if(avar->var_alloced) free(avar->sval);
@@ -2612,12 +2613,20 @@ static void bnf_dir_return_novalue()
 #endif
 static void bnf_dir_return()
 {
-	// MESG("bnf_dir_return: var@=%d [%s]",VARIND,tok_info(tok));
+	// MESG("bnf_dir_return: var@=%d type=%d [%s]",VARIND,bnf_var->var_type,tok_info(tok));
 	// MESG("	bnf_dir_return: v@=%d",VARIND);
 
 	if(bnf_var->var_type==VTYPE_NUM) {
 		tok->bnf_factor_function=bnf_dir_return_value;
 		current_active_flag=0;
+		return;
+	};
+	if(bnf_var->var_type==VTYPE_STRING) {
+		// MESG("bnf_var: [%s] alloced=%d",bnf_var->sval,bnf_var->var_alloced);
+		if(bnf_var->var_alloced==0) {
+			bnf_var->sval=strdup(bnf_var->sval);
+			bnf_var->var_alloced=1;
+		};
 		return;
 	};
 	if(bnf_var->var_type==VTYPE_ARRAY) {

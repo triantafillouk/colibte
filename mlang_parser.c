@@ -518,7 +518,7 @@ int parse_block1(FILEBUF *bf,BTREE *use_stree,int init)
  proc_name[0]=0;
  // MESG("parse_block1: [%s] check if parsed!",bf->b_fname);
  // return if already parsed and not forced to parse
- if(bf->tok_table_bnf !=NULL && init==0) {
+ if(bf->tok_table_bnf !=NULL && init==0 && bf->tok_table!=NULL) {
  	check_buffer = buffer_ori;
 	return (0);
  };
